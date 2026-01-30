@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tharani K.C | Java Developer Portfolio</title>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  integrity="sha512-k6RqeWeci5ZR/Lv4MR0sA0FfDOMOdf69z+OTV+F6b0YYxCUEI5gXx/0I5I5S1kT8Slz1s7+aR18UpT4nQqog=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+
+<style>
+/* ================= THEME VARIABLES ================= */
+:root{
+  --bg:#0f172a;
+  --section-bg:#020617;
+  --card:#111827;
+
+  --primary:#0d9488;
+  --secondary:#4f46e5;
+
+  --heading:#f8fafc;
+  --subheading:#e5e7eb;
+  --text:#cbd5f5;
+}
+
+/* DARK MODE */
+body.dark{
+  --bg:#020617;
+  --section-bg:#020617;
+  --card:#020617;
+
+  --heading:#f8fafc;
+  --subheading:#e5e7eb;
+  --text:#cbd5f5;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  scroll-behavior:smooth;
+}
+
+/* ================= PROGRESS BAR ================= */
+#progress-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  width:0%;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  z-index:3000;
+}
+
+/* ================= NAV ================= */
+nav{
+  position:fixed;
+  top:4px;
+  width:100%;
+  background:rgba(17,24,39,0.75);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:16px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);
+  z-index:2000;
+  transition:.3s;
+}
+
+nav.shrink{
+  padding:10px 8%;
+}
+
+.logo{
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--primary);
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  font-weight:600;
+  color:var(--subheading);
+  position:relative;
+  transition:.3s;
+}
+
+nav ul li a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:3px;
+  background:linear-gradient(90deg,#22d3ee,#4f46e5,#0d9488);
+  box-shadow:0 0 12px rgba(34,211,238,.9);
+  transition:width .4s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active{
+  color:var(--primary);
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after{
+  width:100%;
+}
+
+/* Hamburger toggle */
+.toggle{
+  cursor:pointer;
+  font-size:1.6rem;
+  display:none;
+  color:var(--primary);
+}
+
+/* Mobile Menu */
+.mobile-menu{
+  display:none;
+  flex-direction:column;
+  position:absolute;
+  right:8%;
+  top:100%;
+  background:rgba(17,24,39,0.85);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  width:220px;
+  border-radius:14px;
+  box-shadow:0 25px 60px rgba(0,0,0,.5);
+  transform:translateY(-10px);
+  opacity:0;
+  transition:.3s ease;
+  z-index:1500;
+}
+
+.mobile-menu.show{
+  display:flex;
+  transform:translateY(0);
+  opacity:1;
+}
+
+.mobile-menu li{
+  margin:12px 0;
+}
+
+.mobile-menu li a{
+  color:var(--subheading);
+  font-weight:600;
+  text-decoration:none;
+}
+
+/* ================= HERO ================= */
+header{
+  padding:150px 8% 90px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+}
+
+header h1{
+  font-size:3rem;
+}
+
+header p{
+  max-width:650px;
+  margin:18px 0 30px;
+  font-size:1.1rem;
+}
+
+.hero-btn a{
+  padding:12px 26px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+  margin-right:15px;
+  transition:.3s;
+}
+
+.btn-primary{
+  background:white;
+  color:var(--primary);
+}
+
+.btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.btn-outline{
+  border:2px solid white;
+  color:white;
+}
+
+.btn-outline:hover{
+  background:white;
+  color:var(--secondary);
+}
+
+/* ================= SECTIONS ================= */
+section{
+  padding:80px 8%;
+  background:var(--section-bg);
+}
+
+h2{
+  font-size:2rem;
+  margin-bottom:30px;
+  color:var(--heading);
+}
+
+/* ================= CARD ================= */
+.card{
+  background:rgba(17, 24, 39, 0.65);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 0 1px rgba(13,148,136,0.3),0 0 25px rgba(13,148,136,0.35);
+}
+
+/* ================= SKILLS ================= */
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+
+.skill-card{
+  border-left:5px solid var(--primary);
+  font-weight:600;
+}
+
+/* ================= PROJECTS ================= */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+
+.project h3{
+  color:var(--subheading);
+}
+
+.project img{
+  width:100%;
+  border-radius:12px;
+  margin-bottom:15px;
+  transition:.3s;
+}
+
+.project:hover img{
+  transform:scale(1.05);
+}
+
+/* ================= CERTIFICATIONS ================= */
+.timeline{
+  border-left:4px solid var(--secondary);
+  padding-left:25px;
+}
+
+.timeline div{
+  margin-bottom:25px;
+  position:relative;
+}
+
+.timeline strong{
+  color:var(--subheading);
+}
+
+.timeline div::before{
+  content:"";
+  position:absolute;
+  left:-34px;
+  top:6px;
+  width:14px;
+  height:14px;
+  background:var(--secondary);
+  border-radius:50%;
+}
+
+/* ================= CONTACT ================= */
+form input, form textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #cbd5e1;
+  background:transparent;
+  color:var(--text);
+}
+
+form button{
+  background:var(--secondary);
+  color:white;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+form button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 0 1px rgba(79,70,229,0.4),0 0 20px rgba(79,70,229,0.45);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  nav ul{
+    display:none;
+  }
+  .toggle{
+    display:block;
+  }
+  
+  header{
+    flex-direction:column;
+    text-align:center;
+    padding:130px 6% 70px;
+  }
+
+  header h1{
+    font-size:2.2rem;
+  }
+
+  header p{
+    font-size:1rem;
+  }
+
+  .hero-btn{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+}
+
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 150px 8% 90px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+}
+
+
+.header-text {
+  max-width: 600px;
+  flex: 1;
+}
+
+/*in notepad as portfolio*/
+
+.header-image{
+  flex:1;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  margin-top:20px;
+  z-index:2;
+}
+
+.header-image img{
+  width:350px;
+  height:350px;
+  object-fit:cover;
+  border-radius:50%;
+  border:3px solid rgba(79,70,229,0.6);
+
+  /* Neon glow */
+  box-shadow:
+    0 0 12px rgba(79,70,229,0.6),
+    0 0 25px rgba(79,70,229,0.45),
+    0 0 40px rgba(79,70,229,0.35);
+
+  animation: floatImage 6s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover glow boost */
+.header-image img:hover{
+  transform: translateY(-8px) scale(1.05);
+  box-shadow:
+    0 0 18px rgba(79,70,229,0.9),
+    0 0 35px rgba(79,70,229,0.7),
+    0 0 55px rgba(79,70,229,0.6);
+}
+
+/* Floating animation */
+@keyframes floatImage{
+  0%{ transform: translateY(0); }
+  50%{ transform: translateY(-10px); }
+  100%{ transform: translateY(0); }
+}
+.header-image{
+  justify-content:center;
+  margin-top:35px;
+}
+
+.header-image img{
+  width:280px;
+  height:280px;
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  flex-wrap:wrap;
+  
+}
+
+header .hero-content{
+  max-width:700px;
+}
+@media(max-width:768px){
+  header{
+    padding:120px 6% 70px;
+    align-items:center;
+    text-align:center;
+  }
+
+  header .hero-content{
+    max-width:100%;
+  }
+
+  .hero-btn{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+  }
+
+  .hero-btn a{
+    width:100%;
+    max-width:260px;
+    text-align:center;
+  }
+}
+header{
+  padding:150px 8% 90px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between; /* LEFT & RIGHT */
+  gap:40px;
+}
+@media(max-width:768px){
+  header{
+    flex-direction:column;   /* STACK */
+    text-align:center;
+  }
+
+  .header-image{
+    justify-content:center;
+    margin-top:30px;
+  }
+}
+
+.skills-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skill span {
+  font-weight: 600;
+  color: var(--heading);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.bar {
+  background: rgba(17, 24, 39, 0.3);
+  border-radius: 12px;
+  height: 24px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 12px;
+  transition: width 0.6s ease;
+}
+#skills-wrapper {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+#skills,
+#personal-skills {
+  flex: 1;
+  min-width: 300px;
+}
+
+#personal-skills ul {
+  list-style: none;
+  padding: 0;
+}
+
+#personal-skills li {
+  padding: 10px 0;
+  font-size: 16px;
+}
+#personal-skills {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 20px rgba(0, 153, 255, 0.15);
+  animation: fadeUp 1s ease forwards;
+}
+
+#personal-skills h2 {
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+#personal-skills ul {
+  list-style: none;
+  padding: 0;
+}
+
+#personal-skills li {
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: rgba(0, 153, 255, 0.1);
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+#personal-skills li:hover {
+  transform: translateX(8px);
+  box-shadow: 0 0 15px rgba(0, 153, 255, 0.6);
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#personal-skills ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(16px,4vw,50px);
+  
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
+  max-width: 1000px;
+}
+
+#personal-skills li {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  text-align: center;
+
+  background: rgba(0, 153, 255, 0.12);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+
+  border-radius: 12px; /* square with soft edges */
+  box-shadow: 0 0 15px rgba(0, 153, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Hover animation */
+#personal-skills li:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 0 25px rgba(0, 153, 255, 0.6);
+}
+
+#skills {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 25px rgba(0, 153, 255, 0.2);
+}
+.personal-skills {
+  gap: 20px;
+}
+
+.personal-skills {
+  grid-gap: 20px;
+}
+#personal-skills ul li {
+  flex: 0 1 160px;   /* responsive box width */
+}
+/* ================= CONTACT ICONS BELOW LET'S BLOOM TOGETHER ================= */
+.contact-side-icons {
+  display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: center;
+  gap: 40px; /* space between icons */
+  margin: 30px 0; /* space from section */
+  flex-wrap: wrap; /* wrap on smaller screens */
+}
+
+.contact-side-icons a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: rgba(79, 70, 229, 0.3); /* subtle purple glow box */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-side-icons a img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.contact-side-icons a:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 0 15px rgba(79, 70, 229, 0.7), 0 0 25px rgba(79, 70, 229, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .bloom-contact-icons {
+    gap: 20px;
+  }
+
+  .contact-side-icons a {
+    width: 50px;
+    height: 50px;
+  }
+thhh
+ .contact-side-icons a img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress-bar"></div>
+
+<nav aria-label="Main navigation">
+  <div class="logo">Tharani K.C</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <!-- Hamburger -->
+  <div class="toggle" onclick="toggleMenu()">☰</div>
+  <ul class="mobile-menu" id="mobileMenu">
+    <li><a href="#about" onclick="toggleMenu()">About</a></li>
+    <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
+    <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
+    <li><a href="#certs" onclick="toggleMenu()">Certifications</a></li>
+    <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+  </ul>
+</nav>
+<header>
+  <div class="header-content">
+    <h1>Hi, I am Tharani</h1>
+    <p>Java Developer with strong SQL knowledge and backend expertise.<br>
+       Passionate about clean code and building real-world applications.</p>
+    <div class="hero-btn">
+      <a href="./Tharani_Resume.pdf" class="btn-primary" download target="_blank">View Resume</a>
+      
+    </div>
+  </div>
+ <div class="header-image">
+    <img src="./5ac02c32ece56456704f794e1e804c89.jpg" alt="Java Developer">
+  </div>
+</header>
+
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="card">
+    I am a passionate Java Developer and engineering graduate with hands-on experience in Java, Spring Boot, 
+    SQL and full-stack web development. <br>I enjoy building clean, efficient applications and turning ideas into 
+    functional solutions. Always curious, always  learning and seeking an entry-level opportunity where I can 
+    contribute to backend development and grow as a full-stack professional.
+    </div>
+</section>
+
+<section id="skills-wrapper">
+<section id="skills">
+  <h2>Technical Skills</h2>
+  <div class="skills-bar">
+    <div class="skill">
+      <span>HTML</span>
+      <div class="bar"><div class="progress" style="width: 95%;"></div></div>
+    </div>
+    <div class="skill">
+      <span>CSS</span>
+      <div class="bar"><div class="progress" style="width: 90%;"></div></div>
+    </div>
+    
+      <div class="skill">
+      <span>Bootstrap</span>
+      <div class="bar"><div class="progress" style="width: 85%;"></div></div>
+    </div>
+    <div class="skill">
+      <span>JavaScript</span>
+      <div class="bar"><div class="progress" style="width: 70%;"></div></div>
+    </div>
+    <div class="skill">
+      <span>ReactJs</span>
+      <div class="bar"><div class="progress" style="width: 70%;"></div></div>
+    </div>
+    <div class="skill">
+      <span>Java</span>
+      <div class="bar"><div class="progress" style="width: 90%;"></div></div>
+    </div>
+    <div class="skill">
+      <span>Springboot</span>
+      <div class="bar"><div class="progress" style="width: 70%;"></div></div>
+    </div>
+    <div class="skill">
+      <span>SQL</span>
+      <div class="bar"><div class="progress" style="width: 80%;"></div></div>
+    </div>
+     
+    
+  
+</section> 
+<section id="personal-skills">
+  <h2>Personal Skills</h2>
+<ul>
+  <li>Creativity</li> <br> 
+  <li>Teamwork</li> <br>
+  <li>Presentation</li> <br>
+  <li>Problem Solving</li> <br>
+  <li>Time Management</li> <br>
+  <li>Quick Learner</li> <br>
+
+</ul>
+</section>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="card project">
+       <img src="./cinema-hall-interior-back-view-vector-22805033.jpg" alt="Theatre Management System Project">
+      <h3>Theatre Management System</h3>
+
+    <br> 
+    <p><strong>Technologies : </strong> Java , Spring Boot , SQL</p>
+    <br>
+       <p>
+    
+     <li> Developed using Java, Spring Boot, SQL</li>
+     <li>  Implemented full CRUD operations</li>
+     <li>  Managed movies, shows, screens and seat availability</li>
+      <li> Handled booking records efficiently</li>
+    </p>
+</div>
+<div class="card project">
+      <img src="./smart-bus-ticket-online-booking-600nw-2612106615.jpg" alt="bus reservation">
+      <h3>Bus Reservation System</h3>
+        <br>
+      <p><strong>Technologies : </strong>Java</p>
+      <br>
+      <p>
+        <li>Developed using Core Java with OOPS principles</li>
+        <li>Designed logical workflows to simulate real-world reservation processes</li>
+        <li>Implemented clean, modular code structure</li>
+        
+       </p>
+    </div>
+    <div class="card project">
+      <img src="./what-is-e-commerce-SOCIAL.jpg" alt="e-com">
+      <h3>E-Commmerce website</h3>
+      <br>
+      <p><strong>Technologies : </strong>HTML , CSS , JavaScript </p>
+      <br>
+      <p>
+       
+        <li> Built a responsive website using HTML, CSS, and JavaScript</li>
+        <li>Implemented product listing and detail views</li>
+        <li>Developed add-to-cart functionality</li>
+        <li>Enabled dynamic price updates using JavaScript</li>
+      </p> 
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <h2>Certifications</h2>
+  <div class="card timeline">
+    <div>
+      <strong>Java Full Stack Development</strong>
+      <p>Completed hands-on training in building full-stack web applications using Java technologies.
+         Gained experience in frontend integration, backend development, database management
+        and deployment while developing real-world projects and following best coding practices.</p>
+    </div>
+    <div>
+      <strong>BEC Preliminary Examination</strong>
+      <p>Successfully completed the Business English Certificate Preliminary exam with an "A2" grade. </p>
+        <p>Demonstrating my proficiency in professional English communication.</p>
+    </div>
+  </div>
+  
+</section>
+
+<section id="contact">
+  <h2>Let's Bloom Together</h2>
+  <div class="card">
+    <form action="mailto:tharanisekar3@gmail.com" method="post" enctype="text/plain">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button>Send</button>
+    </form>
+  </div>
+
+  
+
+</section>
+<section>
+<div class="contact-side-icons">
+  <a href="https://github.com/Tharanisekar" target="_blank">
+    <img src="./360_F_1431720631_uz4OzG3wFcshdwNmrB03tLKmrXZRr9It.jpg" alt="GitHub">
+  </a>
+  <a href="https://in.linkedin.com/in/tharani-k-c-11tharani11" target="_blank">
+    <img src="./images.png" alt="LinkedIn">
+  </a>
+  <a href="mailto:tharanisekar3@gmail.com" aria-label="Email">
+    <img src="./images (1).png" alt="Email">
+  </a>
+  <a href="tel:+916385807886" aria-label="Phone">
+    <img src="./phone-icon-telephone-icon-symbol-for-app-and-messenger-vector.jpg" alt="Phone">
+  </a>
+</div>
+
+</section>
+<footer>
+© 2026 Tharani K.C | Java Developer 
+</footer>
+
+
+
+<script>
+/* SCROLL PROGRESS */
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("nav ul li a");
+const nav = document.querySelector("nav");
+
+window.addEventListener("scroll", ()=>{
+  const scrollTop = document.documentElement.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById("progress-bar").style.width = (scrollTop / scrollHeight) * 100 + "%";
+
+  nav.classList.toggle("shrink", window.scrollY > 80);
+
+  let current="";
+  sections.forEach(sec=>{
+    if(scrollY >= sec.offsetTop - 150){
+      current = sec.id;
+    }
+  });
+
+  navLinks.forEach(link=>{
+    link.classList.remove("active");
+    if(link.getAttribute("href") === "#" + current){
+      link.classList.add("active");
+    }
+  });
+});
+
+/* MOBILE MENU TOGGLE */
+function toggleMenu(){
+  document.getElementById("mobileMenu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
